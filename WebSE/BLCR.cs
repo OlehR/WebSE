@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BRB5.Model;
+using Microsoft.AspNetCore.Mvc;
 using ModelMID;
 using ModelMID.DB;
 using UtilNetwork;
@@ -16,11 +17,11 @@ namespace WebSE
                 var res = LibApiDCT.LoadData.LoadMID(pLD);
                 return res;
             }
-            catch(Exception e)
+            catch (Exception e)
             {
                 return new Result<MidData>(e);
             }
-           
+
         }
 
         public string BuldMID()
@@ -35,7 +36,7 @@ namespace WebSE
         public Result SetPhoneNumber(SetPhone pSPN)
         {
             var body = SoapTo1C.GenBody("SetPhoneNumber", [ new("CardId",pSPN.CodeClient.ToString()),new("NumTel", pSPN.Phone), new ("User", pSPN.UserBarCode??""),
-                                                            new("ShopId", pSPN.CodeWarehouse.ToString()), new("CheckoutId", pSPN.IdWorkPlace.ToString()),new("DateOper", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")) ] );
+                                                            new("ShopId", pSPN.CodeWarehouse.ToString()), new("CheckoutId", pSPN.IdWorkPlace.ToString()),new("DateOper", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")) ]);
             var res = SoapTo1C.RequestAsync(Global.Server1C, body, 100000, "text/xml", "Администратор:0000").Result;
             Result Res = new(res.State, res.Data);
             FileLogger.WriteLogMessage($"CreateCustomerCard Contact=>{pSPN.ToJson()} Res={res.ToJson()} ");
@@ -45,27 +46,35 @@ namespace WebSE
         {
             try
             {
-                bool r=msSQL.SetWeightReceipt(pWR);
-                return new Result(r ? 0:1, r ? "Weight receipt saved successfully.": "Error save Weight receipt ");
+                bool r = msSQL.SetWeightReceipt(pWR);
+                return new Result(r ? 0 : 1, r ? "Weight receipt saved successfully." : "Error save Weight receipt ");
             }
             catch (Exception e)
             {
                 return new Result(e);
             }
-            
         }
 
-        public Result SendLogRRO(LogRRO pL)
+        public async Task<Result> SendLogRROAsync(LogRRO pL)
         {
             try
             {
-                var res = Pg.SaveLogRRO(pL);
-                return new(res);
+                var Res = Pg.SaveLogRRO(pL);
+                if (pL.TypeOperation == eTypeOperation.MoneyIn && pL.SUM < 0)
+                    return await SendMoney1C(pL);
+                return new(Res);
             }
             catch (Exception e)
             {
                 return new Result(e);
             }
+        }
+        public async Task<Result> SendMoney1C(LogRRO pL)
+        {
+                var data = new { TypeDoc = pL.TypeOperation, Id = $"{pL.CodePeriod}-{pL.IdWorkplace}-{pL.Id}", Sum = -pL.SUM, pL.IdWorkplace, pL.UserCreate };
+                string Data = System.Text.Json.JsonSerializer.Serialize(data);
+                var body = SoapTo1C.GenBody("CreateDocument", [new Parameters("JsonStr", Data.GetBase64())]);
+                return await SoapTo1C.RequestAsync(Url1C, body, 10000, "text/xml", "Администратор:0000");
         }
     }
 }

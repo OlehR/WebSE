@@ -149,16 +149,16 @@ namespace WebSE
             return  msSQL.GetCategories();
         }
 
-        public ResultCouponeMobil GetCouponMobil(string pBarCodeClient)
+        public ResultCouponeMobil GetCouponMobile(InputParClient  pClient)
         { 
-            if(string.IsNullOrEmpty(pBarCodeClient))
-                return new("Пустий код клієнта");
-        
-            int CodeClient= msSQL.GetCodeClientByBarCode(pBarCodeClient);
-            if(CodeClient==0) 
-                return new($"Клієнт не знайдений штрихкод={pBarCodeClient}");
-            FileLogger.WriteLogMessage(this, System.Reflection.MethodBase.GetCurrentMethod().Name, $"{CodeClient}");
-            return Pg.GetCouponeMobil(CodeClient);
+            if(pClient==null || (string.IsNullOrEmpty(pClient.barcode) && pClient.code==0) )
+                return new("Відсутні вхідні дані");        
+            if(pClient.code == 0)
+                pClient.code = msSQL.GetCodeClientByBarCode(pClient.barcode);
+            if(pClient.code == 0) 
+                return new($"Клієнт не знайдений штрихкод={pClient.barcode}");
+            FileLogger.WriteLogMessage(this, System.Reflection.MethodBase.GetCurrentMethod().Name, $"{pClient.ToJSON()}");
+            return Pg.GetCouponeMobile(pClient.code);
         }
     }
 }

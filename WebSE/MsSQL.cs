@@ -434,6 +434,7 @@ SELECT di.code_warehouse AS CodeWarehouse
       ,di.ext_info AS ExtInfo
       ,di.name_user AS NameUser
       ,null AS BarCode
+     ,0 AS IsWithoutAcceptance
       FROM dbo.V1C_doc_inventory di
       JOIN  wh ON wh.code_warehouse=di.code_warehouse
 where @TypeDoc in (-1,0,1)
@@ -445,6 +446,7 @@ SELECT dm.code_warehouse AS CodeWarehouse
       ,dm.ext_info AS ExtInfo
       ,dm.name_user AS NameUser
       ,case WHEN left(dm.ext_info,14)='CargoBarCode = 'THEN SUBSTRING(dm.ext_info,16,13) END AS BarCode
+      ,0 AS IsWithoutAcceptance
       FROM dbo.V1C_doc_movement dm
       JOIN  wh ON wh.code_warehouse=dm.code_warehouse
 where @TypeDoc in (-1,0,3)
@@ -455,7 +457,8 @@ SELECT dm.code_warehouse AS CodeWarehouse
       ,dm.number AS NumberDoc
       ,dm.ext_info AS ExtInfo
       ,dm.name_user AS NameUser
-      ,case WHEN left(dm.ext_info,14)='CargoBarCode = 'THEN SUBSTRING(dm.ext_info,16,13) END AS BarCode
+      ,case WHEN left(dm.ext_info,14)='CargoBarCode = ' THEN SUBSTRING(dm.ext_info,16,13) END AS BarCode
+      ,case WHEN left(dm.ext_info,14)='CargoBarCode = ' AND wh.code_warehouse=148 THEN 1 ELSE 0 END AS IsWithoutAcceptance
       FROM dbo.V1C_doc_movement dm
       JOIN  wh ON wh.code_warehouse=dm.code_warehouse_in
  where @TypeDoc in (-1,0,8)
@@ -468,6 +471,7 @@ SELECT dw.code_warehouse AS CodeWarehouse
       ,dw.ext_info AS ExtInfo
       ,dw.name_user AS NameUser
       ,null AS BarCode
+      ,0 AS IsWithoutAcceptance
       FROM dbo.v1c_doc_write_off dw
       JOIN  wh ON wh.code_warehouse=dw.code_warehouse
 where @TypeDoc in (-1,0,4)
@@ -480,6 +484,7 @@ SELECT drs.code_warehouse AS CodeWarehouse
       ,drs.ext_info AS ExtInfo
       ,drs.name_user AS NameUser
       ,null AS BarCode
+      ,0 AS IsWithoutAcceptance
       FROM dbo.v1c_doc_return_suppl drs
       JOIN  wh ON wh.code_warehouse=drs.code_warehouse
 where @TypeDoc in (-1,0,5)
@@ -491,6 +496,7 @@ SELECT dwh.code AS CodeWarehouse
       ,w.NameWares AS ExtInfo
       ,/*ocw.name_user*/NULL AS NameUser
       ,null AS BarCode
+      ,0 AS IsWithoutAcceptance
       FROM dbo.V1C_OrderToCollectWares ocw
       JOIN #Wh ON ocw.WarehouseRRef = #Wh.WarehouseRRef      
       JOIN dbo.V1C_dim_warehouse dwh ON dwh.warehouse_RRef=ocw.WarehouseRRef
@@ -505,6 +511,7 @@ SELECT dwh.code AS CodeWarehouse
       ,i.[desc] AS ExtInfo
       ,null AS NameUser
       ,null AS BarCode
+      ,0 AS IsWithoutAcceptance
       FROM dbo.V1C_doc_income i
       JOIN dbo.V1C_dim_warehouse dwh ON dwh.warehouse_RRef=i.WarehouseRRef
       JOIN  wh ON wh.code_warehouse=dwh.code

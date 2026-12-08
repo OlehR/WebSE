@@ -149,7 +149,7 @@ namespace WebSE.Mobile
         /// </summary>
         public string NumberReceipt1C { get; set; }
 
-    
+
         public Int64 reference_promotion { get; set; }
         /// <summary>
         /// штрихкод купона
@@ -168,7 +168,30 @@ namespace WebSE.Mobile
     public class ResultCouponeMobil(string pError = null) : ResultMobile(pError)
     {
         public IEnumerable<CouponListMobile> CouponList { get; set; }
-        public IEnumerable<CouponCalcMobile> CouponCalc { get; set; }        
+        public IEnumerable<CouponCalcMobile> CouponCalc { get; set; }
+    }
+
+    public class PromotionNoPrice
+    {
+        public string NumberReceipt1C { get; set; }
+        public long CodePS { get; set; }
+        public long CodeWares { get; set; }
+        public DateTime DateCreate { get; set; }
+        public int Data { get; set; }
+    }
+    public class Coupone
+    {
+        public string NumberReceipt1C { get; set; }
+        public long CodePS { get; set; }
+        public long CodeWares { get; set; }
+        public DateTime DateCreate { get; set; }
+        public int Data { get; set; }
+    }
+
+    public class Promotion
+    {
+        public IEnumerable<Coupone> CouponList { get; set; }
+        public IEnumerable<CouponCalcMobile> CouponCalc { get; set; }
     }
 
 }

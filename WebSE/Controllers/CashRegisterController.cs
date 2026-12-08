@@ -68,7 +68,7 @@ namespace WebSE.Controllers
 
         [HttpPost]
         [Route("SendLogRRO")]
-        public Result SendLogRRO([FromBody] LogRRO pL) => Bl.SendLogRRO(pL);
+        public async Task<Result> SendLogRROAsync([FromBody] LogRRO pL) => await Bl.SendLogRROAsync(pL);
 
         [HttpPost]
         [Route("/ReloadReceiptDB")]
@@ -80,53 +80,32 @@ namespace WebSE.Controllers
 
         [HttpPost]
         [Route("/ReloadReceipt")]
-        public void ReloadReceipt([FromBody] IdReceipt pIdR)
-        {
-            Bl.ReloadReceipt(pIdR);
-        }
-
+        public void ReloadReceipt([FromBody] IdReceipt pIdR) => Bl.ReloadReceipt(pIdR);        
 
         [HttpPost]
         [Route("/SendReceipt1C")]
-        public async Task<string> SendReceipt1CAsync([FromBody] IdReceipt pIdR)
-        {
-            return await Bl.SendReceipt1CAsync(pIdR);
-        }
+        public async Task<string> SendReceipt1CAsync([FromBody] IdReceipt pIdR) => await Bl.SendReceipt1CAsync(pIdR);
 
         [HttpPost]
         [Route("/ReloadBadReceipt")]
-        public async Task<string> ReloadBadReceipt([FromBody] int pCodePeriod)
-        {
-            return await Bl.ReloadBadReceipt(pCodePeriod);
-        }
+        public async Task<string> ReloadBadReceipt([FromBody] int pCodePeriod) => await Bl.ReloadBadReceipt(pCodePeriod);
 
 
         [HttpPost]
         [Route("/LoadReceiptNo1C")]
-        public async Task<string> LoadReceiptNo1C([FromBody] int pCodeReceipt)
-        {
-            return await Bl.LoadReceiptNo1C(pCodeReceipt);
-        }
+        public async Task<string> LoadReceiptNo1C([FromBody] int pCodeReceipt) => await Bl.LoadReceiptNo1C(pCodeReceipt);        
 
         [HttpPost]
         [Route("/ReloadReceiptToPG")]
-        public async Task<string> ReceiptWaresPromotionNoPrice([FromBody] IdReceipt pIdR)
-        {
-            return await Bl.ReloadReceiptToPG(pIdR);
-        }
+        public async Task<string> ReceiptWaresPromotionNoPrice([FromBody] IdReceipt pIdR)=> await Bl.ReloadReceiptToPG(pIdR);
+        
         [HttpPost]
         [Route("/ReloadReceiptTo1CQuery")]
-        public async Task<string> ReloadReceiptTo1CQuery([FromBody] string pSQL)
-        {
-               return await Bl.ReloadReceiptTo1CQuery(pSQL.Replace("'", "\""));
-        }
+        public async Task<string> ReloadReceiptTo1CQuery([FromBody] string pSQL) => await Bl.ReloadReceiptTo1CQuery(pSQL.Replace("'", "\""));
 
         [HttpPost]
         [Route("/ReloadReceiptToPGQuery")]
-        public async Task<string> ReloadReceiptToPGQuery([FromBody] string pSQL)
-        {
-            return await Bl.ReloadReceiptToQuery(pSQL.Replace("''", "\""));
-        }
+        public async Task<string> ReloadReceiptToPGQuery([FromBody] string pSQL) => await Bl.ReloadReceiptToQuery(pSQL.Replace("''", "\""));        
 
         [HttpPost]
         [Route("/SendBukovel")]
@@ -139,12 +118,7 @@ namespace WebSE.Controllers
 
         [HttpPost]
         [Route("ReSendBukovel")]
-        public async Task<string> ReSendBukovel()
-        {
-            //await Bl.SendAllBukovelAsync();
-            string res = await Bl.ReSendBukovelAsync();
-            return res;
-        }
+        public async Task<string> ReSendBukovel()=> await Bl.ReSendBukovelAsync();
 
         [HttpPost]
         [Route("/Send1CClient")]
@@ -170,9 +144,7 @@ namespace WebSE.Controllers
         [HttpPost]
         [Route("GetDiscount")]
         [Route("/api/GetDiscount")]
-        public async Task<Result<Client>> GetDiscountAsync([FromBody] FindClient pFC)
-        {
-            return await Bl.GetDiscountAsync(pFC);
-        }
+        public async Task<Result<Client>> GetDiscountAsync([FromBody] FindClient pFC) => await Bl.GetDiscountAsync(pFC);
+        
     }
 }

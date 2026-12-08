@@ -191,8 +191,8 @@ namespace WebSE
                 //r.Append($"{stopWatch.Elapsed.TotalMilliseconds} ReceiptPayment{Environment.NewLine}");
                 //stopWatch.Restart();
 
-                SQL = @"insert into ""Log"" (""IdWorkplace"",""CodePeriod"",""CodeReceipt"",""IdWorkplacePay"",""TypePay"",""NumberOperation"",""FiscalNumber"",""TypeOperation"",""SUM"",""SumRefund"",""TypeRRO"",""JSON"",""TextReceipt"",""Error"",""CodeError"",""UserCreate"") 
- values (@IdWorkplace, @CodePeriod, @CodeReceipt, @IdWorkplacePay, @TypePay, @NumberOperation, @FiscalNumber, @TypeOperation, @SUM, @SumRefund, @TypeRRO, @JSON, @TextReceipt, @Error, @CodeError, @UserCreate);";
+                SQL = @"insert into ""Log"" (""Id"",""IdWorkplace"",""CodePeriod"",""CodeReceipt"",""IdWorkplacePay"",""TypePay"",""NumberOperation"",""FiscalNumber"",""TypeOperation"",""SUM"",""SumRefund"",""TypeRRO"",""JSON"",""TextReceipt"",""Error"",""CodeError"",""UserCreate"") 
+ values (@Id,@IdWorkplace, @CodePeriod, @CodeReceipt, @IdWorkplacePay, @TypePay, @NumberOperation, @FiscalNumber, @TypeOperation, @SUM, @SumRefund, @TypeRRO, @JSON, @TextReceipt, @Error, @CodeError, @UserCreate);";
 
                 BulkExecuteNonQuery<LogRRO>(SQL, pR.LogRROs, Transaction);
 
@@ -311,7 +311,7 @@ ON CONFLICT  DO NOTHING;";
             catch (Exception e)
             {
                 Transaction?.Rollback();
-                FileLogger.WriteLogMessage(this, System.Reflection.MethodBase.GetCurrentMethod().Name + $" Id =>{pId} ProcessID=> {con.ProcessID} ({pR.IdWorkplace},{pR.CodePeriod},{pR.CodeReceipt})=> {pR.NumberReceipt1C}", e);
+                FileLogger.WriteLogMessage(this, System.Reflection.MethodBase.GetCurrentMethod().Name + $" Id =>{pId} ProcessID=> {con.ProcessID} ({pR.IdWorkplace},{pR.CodePeriod},{pR.CodeReceipt})=> {pR.NumberReceipt1C}  {pR.ToJson()}", e);
                 if (pId != 0)
                     con?.Execute($@"update ""LogInput"" set ""State"" =-1, ""CodeError"" = -1, ""Error"" = @Error where ""Id""=@Id ", new { Id = pId, Error = e.Message });
             }
@@ -776,7 +776,7 @@ DO NOTHING";
             return false;
         }
 
-        public ResultCouponeMobil GetCouponeMobil(int pCodeClient)
+        public ResultCouponeMobil GetCouponeMobile(int pCodeClient)
         {
             ResultCouponeMobil Res= new();
             using NpgsqlConnection con = GetConnect();

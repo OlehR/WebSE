@@ -33,7 +33,7 @@ namespace WebSE
                     if (Res.Count() > 0)
                     {
 
-                        Receipt1C r = new()
+                        LibApiDCT.Receipt1C r = new()
                         {
                             TypeReceipt = eTypeReceipt.Sale,
                             Number = $"К07{pDT:MMdd}0001",
@@ -88,7 +88,7 @@ namespace WebSE
             public string giName_id { get; set; }
             public string type_payment { get; set; }
 
-            public ReceiptWares1C GetReceiptWares1C(MsSQL msSQL)
+            public LibApiDCT.ReceiptWares1C GetReceiptWares1C(MsSQL msSQL)
             {
                 ModelMID.Wares W = msSQL.GetWaresPlu(CellInt);
                 return new()

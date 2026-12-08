@@ -38,4 +38,10 @@ namespace WebSE.Mobile
     {
         public IEnumerable<long> reference_card { get; set; }
     }
+    public class InputParClient
+    {
+        public int code { get; set; }
+        public string barcode { get; set; }
+    }
+
 }

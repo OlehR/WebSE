@@ -32,7 +32,7 @@ namespace WebSE
                     foreach (var el in IdWP)
                     {
                         pR.IdWorkplacePay = el;
-                        var r = new Receipt1C(pR);
+                        var r = new LibApiDCT.Receipt1C(pR);
                         var body = SoapTo1C.GenBody("JSONCheck", [new("JSONSting", r.GetBase64())]);
                         string res = "Error";
                         if (!ModelMID.Global.IsTest)

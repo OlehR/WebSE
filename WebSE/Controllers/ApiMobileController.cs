@@ -85,9 +85,9 @@ namespace WebSE.Controllers.Mobile
         [ServiceFilter(typeof(ClientIPAddressFilterAttribute))]
         public async Task<ResultCategoriesMobile> Categories() => await Bl.GetCategories();
 
-        [Route("CouponMobil")]
+        [Route("CouponMobile")]
         [HttpPost]
         //[ServiceFilter(typeof(ClientIPAddressFilterAttribute))]
-        public ResultCouponeMobil GetCouponMobil([FromBody] string pBarCodeClient) => Bl.GetCouponMobil(pBarCodeClient);        
+        public ResultCouponeMobil GetCouponMobile([FromBody] InputParClient pClient) => Bl.GetCouponMobile(pClient);        
     }
 }
